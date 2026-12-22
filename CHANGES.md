@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Testing: Fix `pytest_module_function` compatibility with pytest 9.2.
+
 ## 2026-11-03 v0.1.1
 
 - ngr: Downgrade to pytest 9.1, because code in `pueblo.ngr` is not compatible yet.
