@@ -1,6 +1,38 @@
+import os
 from pathlib import Path
 
 import pytest
+
+
+@pytest.fixture(autouse=True)
+def github_api_authentication(monkeypatch):
+    """
+    Authenticate requests to the GitHub API, to avoid rate limiting.
+
+    When `GITHUB_TOKEN` or `GH_TOKEN` is defined, propagate it as a bearer token
+    for requests issued by fsspec's GitHub filesystem.
+    """
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        return
+
+    try:
+        import fsspec.implementations.github as github
+    except ImportError:
+        return
+
+    requests = github.requests
+
+    class AuthenticatedRequests:
+        @staticmethod
+        def get(url, **kwargs):
+            if url.startswith("https://api.github.com/"):
+                headers = dict(kwargs.get("headers") or {})
+                headers.setdefault("Authorization", f"Bearer {token}")
+                kwargs["headers"] = headers
+            return requests.get(url, **kwargs)
+
+    monkeypatch.setattr(github, "requests", AuthenticatedRequests)
 
 
 @pytest.fixture

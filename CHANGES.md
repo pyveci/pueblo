@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Testing: Fix `pytest_module_function` compatibility with pytest 9.2.
+- CI: Authenticate GitHub API requests in the test suite to avoid rate limiting.
 
 ## 2026-11-03 v0.1.1
 
