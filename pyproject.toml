@@ -101,6 +101,7 @@ optional-dependencies.mcp = [
 optional-dependencies.ngr = [
   "pip",
   "pueblo[cli]",
+  "uv",
 ]
 optional-dependencies.nlp = [
   "aiohttp",

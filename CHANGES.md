@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- ngr: Use `uv pip install` for installing Python dependencies when available,
+  falling back to `pip`.
 - Testing: Fix `pytest_module_function` compatibility with pytest 9.2.
 - CI: Authenticate GitHub API requests in the test suite to avoid rate limiting.
 - Testing: Make `test_process_success` deterministic by waiting for the subprocess to finish.
