@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026-12-22 v0.2.0
+
 - CI: Authenticate GitHub API requests in the test suite to avoid rate limiting.
 - CI: Validate on Python 3.15 and 3.15t (free threading).
 - Testing: Fix `pytest_module_function` compatibility with pytest 9.2.
