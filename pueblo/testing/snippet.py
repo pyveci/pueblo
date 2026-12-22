@@ -30,7 +30,9 @@ def pytest_module_function(request: pytest.FixtureRequest, filepath: t.Union[str
         fun = getattr(mod, entrypoint)
 
         # Wrap the entrypoint function into a pytest test case, and run it.
-        test = Function.from_parent(request.node, name=entrypoint, callobj=fun)
+        # Use the parent collector node, because parameterized test items
+        # cannot have child nodes since pytest 9.2.
+        test = Function.from_parent(request.node.parent, name=entrypoint, callobj=fun)
         test.runtest()
         return test.reportinfo()
 

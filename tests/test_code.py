@@ -21,17 +21,18 @@ def test_monkeypatch_pytest_notebook_treat_cell_exit_as_notebook_skip():
     monkeypatch_pytest_notebook_treat_cell_exit_as_notebook_skip()
 
 
-def test_pytest_module_function(request, capsys):
+@pytest.mark.parametrize("pyfile", ["dummy.py"])
+def test_pytest_module_function(request, capsys, pyfile):
     """
     Verify running an arbitrary Python function from an arbitrary Python file.
     """
     from pueblo.testing.snippet import pytest_module_function
 
-    outcome = pytest_module_function(request=request, filepath=TESTDATA_FOLDER / "dummy.py")
+    outcome = pytest_module_function(request=request, filepath=TESTDATA_FOLDER / pyfile)
     assert isinstance(outcome[0], Path)
     assert outcome[0].name == "dummy.py"
     assert outcome[1] == 0
-    assert outcome[2] == "test_pytest_module_function.main"
+    assert outcome[2] == "main"
 
     out, err = capsys.readouterr()
     assert out == "Hallo, Räuber Hotzenplotz.\n"
