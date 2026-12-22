@@ -6,6 +6,8 @@ import pytest
 from click.testing import CliRunner
 
 import pueblo.ngr.cli
+from pueblo.ngr.core import NextGenerationRunner
+from pueblo.ngr.model import ItemType
 from pueblo.util.fs import list_directories, relative_to
 
 PROGRAM_NAME = "ngr"
@@ -69,3 +71,38 @@ def test_ngr_make():
         prog_name=PROGRAM_NAME,
     )
     assert result.exit_code == 0
+
+
+@pytest.mark.ngr
+def test_ngr_identify_plain_python_files(tmp_path):
+    """
+    Plain Python files alone must not classify a directory as a Python project.
+    """
+    (tmp_path / "client_dbapi.py").write_text("print('Hello, world.')\n")
+    with pytest.raises(NotImplementedError, match="Unable to identify invocation target"):
+        NextGenerationRunner(thing=tmp_path, options={"dotnet_version": "net8.0"})
+
+
+@pytest.mark.ngr
+def test_ngr_identify_prefers_shell_over_python(tmp_path):
+    """
+    A shell test runner takes precedence over plain Python files and requirements.
+    """
+    (tmp_path / "client_dbapi.py").write_text("print('Hello, world.')\n")
+    (tmp_path / "requirements.txt").write_text("urllib3<3\n")
+    (tmp_path / "test.sh").write_text("#!/bin/sh\nexit 0\n")
+
+    ngr = NextGenerationRunner(thing=tmp_path, options={"dotnet_version": "net8.0"})
+    assert ngr.type == ItemType.SHELL
+
+
+@pytest.mark.ngr
+def test_ngr_identify_prefers_make_over_python(tmp_path):
+    """
+    A Makefile takes precedence over plain Python files.
+    """
+    (tmp_path / "client_dbapi.py").write_text("print('Hello, world.')\n")
+    (tmp_path / "Makefile").write_text("test:\n\t@true\n")
+
+    ngr = NextGenerationRunner(thing=tmp_path, options={"dotnet_version": "net8.0"})
+    assert ngr.type == ItemType.MAKE

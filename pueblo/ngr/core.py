@@ -61,11 +61,13 @@ class NextGenerationRunner:
             ItemType.JULIA: JuliaRunner,
             ItemType.MELTANO: MeltanoRunner,
             ItemType.PHP: PhpRunner,
-            ItemType.PYTHON: PythonRunner,
             ItemType.RUBY: RubyRunner,
             ItemType.RUST: RustRunner,
+            # Generic runners take precedence over Python, so directories with
+            # Python files are still invoked through Make or Shell when available.
             ItemType.MAKE: MakeRunner,
             ItemType.SHELL: ShellRunner,
+            ItemType.PYTHON: PythonRunner,
         }
         self.identify()
 
