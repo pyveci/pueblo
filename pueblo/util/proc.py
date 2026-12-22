@@ -20,7 +20,7 @@ def process(*args, **kwargs) -> t.Generator[subprocess.Popen, None, None]:
         try:
             children = psutil.Process(proc.pid).children(recursive=True)
         except psutil.NoSuchProcess:
-            return
+            children = []
         for child in children:
             child.kill()
         proc.kill()
