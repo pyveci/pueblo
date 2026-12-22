@@ -489,7 +489,7 @@ class PythonRunner(RunnerBase):
             # TODO: Poetry also knows dependency groups, e.g. `--with=test`.
             if not self.is_poetry_installed:
                 if not self.is_pipx_installed:
-                    run_command("pip install pipx")
+                    run_command("uv pip install pipx")
                 run_command("pipx install poetry")
             try:
                 run_command("poetry install --with=test")
@@ -497,7 +497,7 @@ class PythonRunner(RunnerBase):
                 run_command("poetry install")
 
         elif self.has_pyproject_toml or self.has_setup_cfg or self.has_setup_py:
-            # By default, assume to run `pip install`.
+            # By default, assume to run `uv pip install`.
             pip_install = True
 
             # `pyproject.toml` files are sometimes only used for configuring tools,
@@ -509,14 +509,14 @@ class PythonRunner(RunnerBase):
                     pip_install = False
 
             if pip_install:
-                run_command("pip install --editable='.[develop,test]'")
+                run_command("uv pip install --editable='.[develop,test]'")
 
     @staticmethod
     def install_requirements(path: Path):
         requirements_txt = list(path.glob("requirements*.txt"))
         if requirements_txt:
             pip_requirements_args = [f"-r {item}" for item in requirements_txt]
-            pip_cmd = f"pip install {' '.join(pip_requirements_args)}"
+            pip_cmd = f"uv pip install {' '.join(pip_requirements_args)}"
             run_command(pip_cmd)
 
     def test(self) -> None:
