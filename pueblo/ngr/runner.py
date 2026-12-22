@@ -449,7 +449,7 @@ class PythonRunner(RunnerBase):
     """
 
     def __post_init__(self) -> None:
-        self.has_python_files: t.Optional[bool] = None
+        self.has_python_tests: t.Optional[bool] = None
         self.has_setup_py: t.Optional[bool] = None
         self.has_setup_cfg: t.Optional[bool] = None
         self.has_pyproject_toml: t.Optional[bool] = None
@@ -458,7 +458,7 @@ class PythonRunner(RunnerBase):
         self.has_requirements_txt: t.Optional[bool] = None
 
     def peek(self) -> None:
-        self.has_python_files = mp(self.path, "*.py")
+        self.has_python_tests = mp(self.path, "test_*.py") or mp(self.path, "*_test.py")
         self.has_setup_py = mp(self.path, "setup.py")
         self.has_setup_cfg = mp(self.path, "setup.cfg")
         self.has_pyproject_toml = mp(self.path, "pyproject.toml")
@@ -468,7 +468,14 @@ class PythonRunner(RunnerBase):
         self.is_poetry_installed = shutil.which("poetry")
         self.has_ngr_type_file = mp(self.path, ".ngr-type")
 
-        if self.has_python_files or self.has_setup_py or self.has_pyproject_toml or self.has_requirements_txt:
+        if (
+            self.has_python_tests
+            or self.has_setup_py
+            or self.has_setup_cfg
+            or self.has_pyproject_toml
+            or self.has_requirements_txt
+            or self.has_ngr_type_file
+        ):
             self.type = ItemType.PYTHON
 
         self.ngr_type: t.Union[str, None] = None
