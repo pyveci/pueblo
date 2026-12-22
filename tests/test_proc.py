@@ -6,8 +6,10 @@ process = proc.process
 
 def test_process_success(tmp_path):
     outfile = tmp_path / "myfile.out.log"
-    with process(["echo", "Hello, world."], stdout=open(outfile, "w")) as proc:
-        assert isinstance(proc.pid, int)
+    with open(outfile, "w") as out:
+        with process(["echo", "Hello, world."], stdout=out) as proc:
+            assert isinstance(proc.pid, int)
+            assert proc.wait() == 0
 
     with open(outfile, "r") as fp:
         assert fp.read() == "Hello, world.\n"
