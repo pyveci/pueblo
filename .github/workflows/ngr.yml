@@ -40,9 +40,8 @@ jobs:
           - "ubuntu-latest"
         python-version:
           - "3.8"
-          - "3.14"
-          - "3.15t"
           - "3.15"
+          - "3.15t"
 
     name: Python ${{ matrix.python-version }} on OS ${{ matrix.os }}
     steps:

@@ -31,9 +31,8 @@ jobs:
           - "ubuntu-latest"
         python-version:
           - "3.8"
-          - "3.14"
-          - "3.15t"
           - "3.15"
+          - "3.15t"
 
     steps:
 
@@ -74,9 +73,8 @@ jobs:
           - "ubuntu-latest"
         python-version:
           - "3.8"
-          - "3.14"
-          - "3.15t"
           - "3.15"
+          - "3.15t"
 
     env:
       OS: ${{ matrix.os }}
