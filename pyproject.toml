@@ -97,6 +97,7 @@ optional-dependencies.mcp = [
   "pyyaml<7",
 ]
 optional-dependencies.ngr = [
+  "pip",
   "pueblo[cli]",
   "uv",
 ]

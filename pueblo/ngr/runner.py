@@ -489,7 +489,7 @@ class PythonRunner(RunnerBase):
             # TODO: Poetry also knows dependency groups, e.g. `--with=test`.
             if not self.is_poetry_installed:
                 if not self.is_pipx_installed:
-                    run_command("uv pip install pipx")
+                    run_command(f"{self.pip_installer()} install pipx")
                 run_command("pipx install poetry")
             try:
                 run_command("poetry install --with=test")
@@ -509,14 +509,21 @@ class PythonRunner(RunnerBase):
                     pip_install = False
 
             if pip_install:
-                run_command("uv pip install --editable='.[develop,test]'")
+                run_command(f"{self.pip_installer()} install --editable='.[develop,test]'")
+
+    @staticmethod
+    def pip_installer() -> str:
+        """
+        Prefer `uv pip install` when `uv` is available, falling back to `pip`.
+        """
+        return "uv pip" if shutil.which("uv") else "pip"
 
     @staticmethod
     def install_requirements(path: Path):
         requirements_txt = list(path.glob("requirements*.txt"))
         if requirements_txt:
             pip_requirements_args = [f"-r {item}" for item in requirements_txt]
-            pip_cmd = f"uv pip install {' '.join(pip_requirements_args)}"
+            pip_cmd = f"{PythonRunner.pip_installer()} install {' '.join(pip_requirements_args)}"
             run_command(pip_cmd)
 
     def test(self) -> None:
