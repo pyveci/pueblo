@@ -41,7 +41,7 @@ jobs:
         python-version:
           - "3.8"
           - "3.14"
-          - "3.14t"
+          - "3.15t"
           - "3.15"
 
     name: Python ${{ matrix.python-version }} on OS ${{ matrix.os }}

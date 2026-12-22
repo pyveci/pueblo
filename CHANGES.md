@@ -5,7 +5,7 @@
 - Testing: Fix `pytest_module_function` compatibility with pytest 9.2.
 - CI: Authenticate GitHub API requests in the test suite to avoid rate limiting.
 - Testing: Make `test_process_success` deterministic by waiting for the subprocess to finish.
-- CI: Validate on Python 3.15.
+- CI: Validate on Python 3.15 and 3.15t (free threading).
 
 ## 2026-11-03 v0.1.1
 
