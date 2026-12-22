@@ -44,6 +44,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Free Threading :: 1 - Unstable",
   "Topic :: Communications",
   "Topic :: Education",
@@ -62,7 +63,8 @@ dependencies = [
   "tomli<3",
 ]
 optional-dependencies.all = [
-  "pueblo[cli,dataframe,fileio,ngr,nlp,notebook,proc,sfa-full,testing]",
+  "pueblo[cli,dataframe,fileio,ngr,notebook,proc,sfa-full,testing]",
+  "pueblo[nlp]; python_version<'3.15'",
 ]
 optional-dependencies.cli = [
   "click<9",
@@ -204,11 +206,21 @@ lint.per-file-ignores."tests/*" = [ "S101" ]  # Use of `assert` detected
 src.exclude = [ "staging" ]
 rules.unused-ignore-comment = "ignore"
 analysis.allowed-unresolved-imports = [
+  "langchain_community",
+  "langchain_community.document_loaders",
+  "langchain_core",
+  "langchain_core.documents",
+  "langchain_text_splitters",
   "mcp",
   "mcp.types",
   "mcp.client.stdio",
   "pydantic",
   "pydantic_core",
+  "requests_cache",
+  "setuptools",
+  "spacy",
+  "unstructured",
+  "unstructured.partition.html",
   "yaml",
 ]
 
